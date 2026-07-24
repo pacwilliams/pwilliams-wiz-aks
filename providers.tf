@@ -1,11 +1,11 @@
 terraform {
   required_version = ">=1.0"
-backend "azurerm" {
-resource_group_name = "cloud-shell-storage-eastus"
-storage_account_name = "cs21003200578e82272"
-container_name = "tfstate"
-key = "terraform.tfstate"
-}
+  backend "azurerm" {
+    resource_group_name  = "cloud-shell-storage-eastus"
+    storage_account_name = "cs21003200578e82272"
+    container_name       = "tfstate"
+    key                  = "terraform.tfstate"
+  }
   required_providers {
     azapi = {
       source  = "azure/azapi"

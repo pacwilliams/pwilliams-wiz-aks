@@ -27,3 +27,14 @@ variable "username" {
   description = "The admin username for the new cluster."
   default     = "azureadmin"
 }
+
+variable "github_pat" {
+  type        = string
+  description = "GitHub Personal Access Token with repo/admin:org scope"
+  sensitive   = true
+}
+
+variable "github_url" {
+  type        = string
+  description = "Full URL of your GitHub Repo or Org (e.g., https://github.com)"
+}
