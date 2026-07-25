@@ -27,7 +27,7 @@ resource "azurerm_kubernetes_cluster" "k8s" {
   name                = random_pet.azurerm_kubernetes_cluster_name.id
   resource_group_name = azurerm_resource_group.rg.name
   dns_prefix          = random_pet.azurerm_kubernetes_cluster_dns_prefix.id
-  oidc_issuer_enabled = false
+  oidc_issuer_enabled = true
 
   identity {
     type = "UserAssigned"

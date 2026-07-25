@@ -101,3 +101,15 @@ provider "registry.terraform.io/hashicorp/time" {
     "zh:f8109f13e07a741e1e8a52134f84583f97a819e33600be44623a21f6424d6593",
   ]
 }
+
+provider "tf.app.wiz.io/wizsec/wiz-v2" {
+  version = "0.5.1097720"
+  hashes = [
+    "h1:dK5haYT4c9hM/xgKF7/5/FpNvW0npU8gWm24fbvS6a8=",
+    "zh:2689f1988d56dbcf754e9da79ca08c21218beffeb87f476bd7b5f481d9e7094c",
+    "zh:88c17c49d435d0c1eba635f125afb8c986da572272389e32968357992648bd19",
+    "zh:a6de508e1281d4d07f6b3d48bd2d9c70884b11ee2ddf909848897ec60abf4f0d",
+    "zh:bc858fd827a79b1295e835acf2df3e8a3af8633196069a3c095c55b18fdda719",
+    "zh:e6de4c2ccdb89a851a272bb8fc69de6e17b7152a75dc8a0539915e3aaf6b91a7",
+  ]
+}

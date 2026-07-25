@@ -23,9 +23,18 @@ terraform {
       source  = "hashicorp/time"
       version = "0.10.0"
     }
+    wiz-v2 = {
+      source = "tf.app.wiz.io/wizsec/wiz-v2"
+    }
   }
 }
 
 provider "azurerm" {
   features {}
+}
+
+provider "wiz-v2" {
+  client_id     = "lpx2ocph65a3xosodtuulfno2be7yxof6nivfqupbsv4btvnc7hxg"
+  client_secret = "LRNwm3eYlHhObMsc9NUdrBXO2cls5dy0Eu4gB8W2JIsALWxVIUYnGLYQB6x4kmUi"
+
 }
