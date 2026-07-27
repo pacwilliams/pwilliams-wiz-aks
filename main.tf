@@ -94,3 +94,16 @@ resource "azurerm_role_assignment" "aks_acr_pull" {
   role_definition_name = "AcrPull"
   principal_id         = azurerm_user_assigned_identity.aks_control_plane.principal_id
 }
+
+resource "helm_release" "wiz_integration" {
+  name       = "wiz-sensor-aks"
+  repository = "https://charts.wiz.io"
+  chart      = "wiz-kubernetes-integration"
+  namespace  = "wiz"
+
+  create_namespace = false
+
+  values = [
+    file("${path.module}/wiz-values.yaml")
+  ]
+}
