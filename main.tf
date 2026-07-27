@@ -76,3 +76,21 @@ resource "helm_release" "arc_controller" {
   create_namespace = true
 }
 
+resource "azurerm_container_registry" "acr" {
+  name = substr(
+    replace("${random_pet.azurerm_kubernetes_cluster_name.id}acr", "-", ""),
+    0,
+    50
+  )
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = azurerm_resource_group.rg.location
+
+  sku           = "Standard"
+  admin_enabled = false
+}
+
+resource "azurerm_role_assignment" "aks_acr_pull" {
+  scope                = azurerm_container_registry.acr.id
+  role_definition_name = "AcrPull"
+  principal_id         = azurerm_user_assigned_identity.aks_control_plane.principal_id
+}
