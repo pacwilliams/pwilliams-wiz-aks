@@ -28,6 +28,21 @@ variable "username" {
   default     = "azureadmin"
 }
 
+variable "github_app_id" {
+  type    = string
+  default = "4409807"
+}
+
+variable "github_app_installation_id" {
+  type    = string
+  default = "149452622"
+}
+
+/*variable "github_app_private_key_path" {
+  type = string
+  #default = "./gh-private-key/arc-aks-runners-pw.2026-07-27.private-key.pem"
+}
+
 variable "github_pat" {
   type        = string
   description = "GitHub Personal Access Token with repo/admin:org scope"
@@ -37,4 +52,4 @@ variable "github_pat" {
 variable "github_url" {
   type        = string
   description = "Full URL of your GitHub Repo or Org (e.g., https://github.com)"
-}
+}*/

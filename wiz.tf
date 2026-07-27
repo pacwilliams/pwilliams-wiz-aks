@@ -43,7 +43,7 @@ resource "wiz-v2_outpost" "azure" {
   name                    = "pacian-williams-azure-prod-outpost"
   service_type            = "AZURE"
   use_wiz_service_account = true
-  allowed_regions = ["eastus"]
+  allowed_regions         = ["eastus"]
 
   config = {
     outpost_azure_config = {
@@ -55,7 +55,7 @@ resource "wiz-v2_outpost" "azure" {
       control_plane_id           = module.wiz_azure_outpost.wiz_da_control_plane_managed_identity_id
       scanner_app_id             = module.wiz_azure_outpost.wiz_da_scanner_client_id
       application_key_vault_name = module.wiz_azure_outpost.wiz_application_keyvault_name
-      outpost_connector = module.wiz_azure_outpost_connector
+      outpost_connector          = module.wiz_azure_outpost_connector
 
       orchestrator_config = {
         managed_identity_enabled = true
@@ -68,8 +68,8 @@ resource "wiz-v2_outpost" "azure" {
 module "wiz_azure_outpost_connector" {
   source = "https://wizio-public.s3.amazonaws.com/deployment-v3/azure/terraform/2635/wiz-azure-outpost-connector-terraform-module.zip"
 
-  azure_management_group_id  = ""
-  azure_subscription_id      = "7c39bb3f-0249-4bc3-be8d-f51a04954c4a"
+  azure_management_group_id = ""
+  azure_subscription_id     = "7c39bb3f-0249-4bc3-be8d-f51a04954c4a"
 
   wiz_app_id                 = "67feb174-f36c-4d35-8c04-7ea6f32ac82d"
   wiz_da_scanner_app_id      = "e454827f-d276-4b50-a2ea-58f3f5d522ea"
@@ -79,11 +79,11 @@ module "wiz_azure_outpost_connector" {
   enable_openai_scanning     = true
   enable_entra_id_scanning   = false
 
-  use_existing_service_principal = true  # set to true if entra app has been pre-provisioned
-   wiz_app_object_id = "ab9ad6a0-61e6-46a8-9b75-078873dbfce0"  # OBJECT ID **required if set to true above
-   wiz_disk_analyzer_role_name  = "WizDiskAnalyzerRolePacian2"
-   wiz_custom_role_name           = "WizCustomRolePacian2"
-   wiz_data_scanning_role_name = "WizDataScanningRolePacian"
-   wiz_serverless_scanning_role_name = "WizServerlessScanningRolePacian"
+  use_existing_service_principal    = true                                   # set to true if entra app has been pre-provisioned
+  wiz_app_object_id                 = "ab9ad6a0-61e6-46a8-9b75-078873dbfce0" # OBJECT ID **required if set to true above
+  wiz_disk_analyzer_role_name       = "WizDiskAnalyzerRolePacian2"
+  wiz_custom_role_name              = "WizCustomRolePacian2"
+  wiz_data_scanning_role_name       = "WizDataScanningRolePacian"
+  wiz_serverless_scanning_role_name = "WizServerlessScanningRolePacian"
 }
 

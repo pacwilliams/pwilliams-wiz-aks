@@ -54,3 +54,25 @@ resource "azurerm_kubernetes_cluster" "k8s" {
   }
 }
 
+resource "helm_release" "nginx_ingress" {
+  name       = "ingress-nginx"
+  repository = "https://kubernetes.github.io/ingress-nginx"
+  chart      = "ingress-nginx"
+  namespace  = "ingress-nginx"
+
+  create_namespace = true
+
+  depends_on = [
+    azurerm_kubernetes_cluster.k8s
+  ]
+}
+
+resource "helm_release" "arc_controller" {
+  name       = "gha-runner-scale-set-controller"
+  repository = "oci://ghcr.io/actions/actions-runner-controller-charts"
+  chart      = "gha-runner-scale-set-controller"
+  namespace  = "arc-system"
+
+  create_namespace = true
+}
+
