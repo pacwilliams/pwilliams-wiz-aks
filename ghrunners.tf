@@ -82,6 +82,31 @@ resource "helm_release" "arc_runner_set_windows" {
             "kubernetes.io/os" = "windows"
           }
 
+          containers = [
+            {
+              name            = "runner"
+              image           = "ghcr.io/faithlife/actions-runner-image:ltsc2022"
+              imagePullPolicy = "IfNotPresent"
+              command         = ["pwsh"]
+
+              args = [
+                "-c",
+                "netsh int ipv4 add excludedportrange udp 65330 1 persistent; ./run.cmd --jitconfig $env:ACTIONS_RUNNER_INPUT_JITCONFIG"
+              ]
+
+              env = [
+                {
+                  name  = "DISABLE_RUNNER_UPDATE"
+                  value = "true"
+                },
+                {
+                  name  = "ACTIONS_RUNNER_REQUIRE_JOB_CONTAINER"
+                  value = "false"
+                }
+              ]
+            }
+          ]
+
           labels = [
             "self-hosted",
             "windows"

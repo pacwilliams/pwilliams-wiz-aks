@@ -48,3 +48,8 @@ output "acr_name" {
 output "acr_login_server" {
   value = azurerm_container_registry.acr.login_server
 }
+
+output "windows_admin_password" {
+  value     = random_password.windows_admin.result
+  sensitive = true
+}

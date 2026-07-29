@@ -16,6 +16,11 @@ resource "random_pet" "azurerm_kubernetes_cluster_dns_prefix" {
   prefix = "dns"
 }
 
+resource "random_password" "windows_admin" {
+  length  = 20
+  special = true
+}
+
 resource "azurerm_user_assigned_identity" "aks_control_plane" {
   name                = "aks-control-plane-mi"
   location            = azurerm_resource_group.rg.location
@@ -37,9 +42,10 @@ resource "azurerm_kubernetes_cluster" "k8s" {
   }
 
   default_node_pool {
-    name       = "agentpool"
-    vm_size    = "Standard_D2_v4"
-    node_count = var.node_count
+    name                        = "agentpool"
+    vm_size                     = "Standard_D4s_v7"
+    node_count                  = var.node_count
+    temporary_name_for_rotation = "tempsys"
   }
   linux_profile {
     admin_username = var.username
@@ -48,9 +54,49 @@ resource "azurerm_kubernetes_cluster" "k8s" {
       key_data = azapi_resource_action.ssh_public_key_gen.output.publicKey
     }
   }
+  windows_profile {
+
+    admin_username = "azureuser"
+
+    admin_password = random_password.windows_admin.result
+
+  }
   network_profile {
-    network_plugin    = "kubenet"
+    network_plugin    = "azure"
     load_balancer_sku = "standard"
+  }
+}
+/*resource "azurerm_kubernetes_cluster_node_pool" "windows" {
+  name                  = "wpool"
+  kubernetes_cluster_id = azurerm_kubernetes_cluster.k8s.id
+
+  os_type    = "Windows"
+  os_sku     = "Windows2022"
+  vm_size    = "Standard_D4s_v7"
+  node_count = var.node_count
+
+  mode = "User"
+}*/
+resource "azapi_resource" "windows_v7" {
+  type      = "Microsoft.ContainerService/managedClusters/agentPools@2024-05-01"
+  name      = "wpool"
+  parent_id = azurerm_kubernetes_cluster.k8s.id # Matches your cluster reference
+
+  create_headers = {
+    "aks-custom-headers" = "UseWindowsGen2VM=true"
+  }
+
+  body = {
+    properties = {
+      vmSize = "Standard_D2s_v4"
+      osType = "Windows"
+      osSKU  = "Windows2025"
+      count  = var.node_count # Preserves your variable mapping
+      mode   = "User"
+      type   = "VirtualMachineScaleSets"
+
+
+    }
   }
 }
 
@@ -86,7 +132,7 @@ resource "azurerm_container_registry" "acr" {
   location            = azurerm_resource_group.rg.location
 
   sku           = "Standard"
-  admin_enabled = false
+  admin_enabled = true
 }
 
 resource "azurerm_role_assignment" "aks_acr_pull" {
@@ -101,7 +147,7 @@ resource "helm_release" "wiz_integration" {
   chart      = "wiz-kubernetes-integration"
   namespace  = "wiz"
 
-  create_namespace = false
+  create_namespace = true
 
   values = [
     file("${path.module}/wiz-values.yaml")

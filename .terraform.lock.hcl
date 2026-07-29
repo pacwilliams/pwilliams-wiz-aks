@@ -2,22 +2,22 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.terraform.io/azure/azapi" {
-  version     = "1.15.0"
-  constraints = "~> 1.5"
+  version     = "2.11.0"
+  constraints = "~> 2.11"
   hashes = [
-    "h1:Y7ruMuPh8UJRTRl4rm+cdpGtmURx2taqiuqfYaH3o48=",
-    "zh:0627a8bc77254debc25dc0c7b62e055138217c97b03221e593c3c56dc7550671",
-    "zh:2fe045f07070ef75d0bec4b0595a74c14394daa838ddb964e2fd23cc98c40c34",
-    "zh:343009f39c957883b2c06145a5954e524c70f93585f943f1ea3d28ef6995d0d0",
-    "zh:53fe9ab54485aaebc9b91e27a10bce2729a1c95b1399079e631dc6bb9e3f27dc",
-    "zh:63c407e7dc04d178d4798c17ad489d9cc92f7d1941d7f4a3f560b95908b6107b",
-    "zh:7d6fc2b432b264f036bb80ab2b2ba67f80a5d98da8a8c322aa097833dad598c9",
-    "zh:7ec49c0a8799d469eb6e2a1f856693f9862f1b73f5ed70adc1b346e5a4c6458d",
-    "zh:889704f10319d301d677539d788fc82a7c73608ab78cb93e1280ac2be39e6e00",
-    "zh:90b4b07405b7cde9ebae3b034cb5bb5dd18484d1b95bd250f905451f1e86ac3f",
-    "zh:92aa9c241a8cb2a6d81ad47bc007c119f8b818464a960ebaf39008766c361e6b",
-    "zh:f28fbd0a2c59e239b53067bc1adc691be444876bcb2d4f78d310f549724da6e0",
-    "zh:ffb15e0ddfa505d0e9b75341570199076ae574887124f398162b1ead9376b25f",
+    "h1:N7fwvwD7BAPC1VZMONfI8Dy+M80WTsQfC0Dk0ktvZm8=",
+    "zh:05ae9abf23abf003229e9e04734fce2b881974b0df4313083a890d9f67b1fc35",
+    "zh:1dc85011f0dc8480d34d4fab9fe90de56e171d99b8b19d7b65b0f3ed2af20376",
+    "zh:21f84feed46eba054575e5866dfef2e1073b7fc129d789ff16a1fc53802bdcd9",
+    "zh:27f2f26c1e42a648d250d5911722f7aeeb5f15ed2982bea5c55075c39b8e0848",
+    "zh:2e1a2cbef57ae39a4e8f70d900ae07cf9b751f70cbcc92172cf627e984d2d32c",
+    "zh:53130ebb58fd9a9a8e916e234253ee38916303f69c26100574f4f0d66d19327e",
+    "zh:6dca6143c9eb3184574eaf67a6294bf4378416efa4de1dd3734af53043e499f2",
+    "zh:8377df97253638c6fea0b2f6e02835f06bd58e8c6864371050111d37e2352182",
+    "zh:87f891986bac05ddc5c75938eeae5bc53b45adef22dd9d8b202e5fa4f978cda3",
+    "zh:8cf0b1b1e064ea0bc4c785e68f2b239a57ffece529b21a60b415b9d310a610a9",
+    "zh:97e827f791c2f33c23f37a98d150a5d8c244cfa8967d5c6f742dc5757b1377d3",
+    "zh:9cb08cdb6e54bc380bd22add9522767c45457b322a26cdad7d7bb33d07ba3aa7",
   ]
 }
 
@@ -142,13 +142,13 @@ provider "registry.terraform.io/hashicorp/time" {
 }
 
 provider "tf.app.wiz.io/wizsec/wiz-v2" {
-  version = "0.5.1097720"
+  version = "0.5.1104001"
   hashes = [
-    "h1:dK5haYT4c9hM/xgKF7/5/FpNvW0npU8gWm24fbvS6a8=",
-    "zh:2689f1988d56dbcf754e9da79ca08c21218beffeb87f476bd7b5f481d9e7094c",
-    "zh:88c17c49d435d0c1eba635f125afb8c986da572272389e32968357992648bd19",
-    "zh:a6de508e1281d4d07f6b3d48bd2d9c70884b11ee2ddf909848897ec60abf4f0d",
-    "zh:bc858fd827a79b1295e835acf2df3e8a3af8633196069a3c095c55b18fdda719",
-    "zh:e6de4c2ccdb89a851a272bb8fc69de6e17b7152a75dc8a0539915e3aaf6b91a7",
+    "h1:hIbkE2S3QvmiF+hoC/XrEvQiywJIGIqYMhjh8mc4zps=",
+    "zh:15ab37cce03e4ede72080a56d2d7f3c684a267d62a3bec8f42eb0b8d686dc972",
+    "zh:397088221f5e722bdf16d9c239c82c3b54df6985dfacadfa718a56712c01a5fd",
+    "zh:932a5727689f066dd08f70b41442636caca1aef4d095ed38d39e5d171e47aca5",
+    "zh:a66e9676854dbbc49fe9391143c0831f27d9ba7e5c7fefd9288cba7b36d529e7",
+    "zh:c3c5a94776aa81b1e96227a76efc0b9cce1fab7724409568725c536697cf7412",
   ]
 }

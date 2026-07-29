@@ -4,7 +4,7 @@ module "wiz_azure_outpost" {
   azure_subscription_id = "7c39bb3f-0249-4bc3-be8d-f51a04954c4a"
 
   wiz_application_keyvault_name     = "wiz-kv-pacian"
-  create_wiz_application_keyvault   = true
+  create_wiz_application_keyvault   = false
   wiz_global_orchestrator_rg_name   = "wiz-orchestrator-global-outpost-rg"
   wiz_global_orchestrator_rg_region = "eastus"
 
